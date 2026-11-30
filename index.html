@@ -463,12 +463,65 @@ body.paper-mode #beyond .reel-heading h3{color:#f4f4f0}
 body.paper-mode #beyond .reel-heading{border-bottom-color:rgba(244,244,240,.35)}
 body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3a3a}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.cursor-circle{display:none!important}}
+
+/* TL;DR Recruiter Modal + Tabbed Command/Terminal + Oneko Pixel Cat */
+.tldr-trigger{pointer-events:auto;font:10px var(--mono);letter-spacing:.1em;border:1.5px solid currentColor;padding:8px 11px;backdrop-filter:blur(12px);cursor:pointer;transition:background-color .35s,color .35s,border-color .35s}
+body[data-surface="dark"] .tldr-trigger{background:rgba(5,5,5,.78);color:#f4f4f0;border-color:rgba(244,244,240,.5)}
+body[data-surface="light"] .tldr-trigger{background:rgba(244,244,240,.88);color:#050505;border-color:#050505}
+body.paper-mode .tldr-trigger{background:rgba(244,244,240,.92);color:#050505;border-color:#050505}
+.tldr-overlay{position:fixed;inset:0;z-index:10015;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,5,.78);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.tldr-overlay.open{opacity:1;visibility:visible}
+.tldr-card{width:min(760px,100%);max-height:90svh;overflow-y:auto;background:#111111;color:#f4f4f0;border:1.5px solid #f4f4f0;box-shadow:10px 10px 0 #050505;padding:28px;transform:translateY(12px) scale(.98);transition:transform .25s var(--ease)}
+.tldr-overlay.open .tldr-card{transform:translateY(0) scale(1)}
+body.paper-mode .tldr-card{background:#f4f4f0;color:#050505;border-color:#050505;box-shadow:10px 10px 0 #525252}
+.tldr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid rgba(244,244,240,.2);padding-bottom:16px;margin-bottom:18px}
+body.paper-mode .tldr-top{border-bottom-color:rgba(5,5,5,.2)}
+.tldr-top h3{font:800 clamp(32px,5vw,48px)/.9 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:6px 0 0}
+.tldr-close{border:1.5px solid currentColor;background:transparent;padding:7px 11px;font:9px var(--mono);cursor:pointer}
+.tldr-close:hover{background:#f4f4f0;color:#050505}
+body.paper-mode .tldr-close:hover{background:#050505;color:#f4f4f0}
+.tldr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.tldr-box{border:1px solid rgba(244,244,240,.22);padding:14px 16px;background:rgba(255,255,255,.03)}
+body.paper-mode .tldr-box{border-color:rgba(5,5,5,.22);background:rgba(5,5,5,.03)}
+.tldr-box h4{font:9px var(--mono);letter-spacing:.1em;opacity:.7;margin:0 0 10px}
+.tldr-box ul{margin:0;padding-left:16px;font:12.5px/1.6 var(--sans)}
+.tldr-box li{margin-bottom:6px}
+.tldr-box li:last-child{margin-bottom:0}
+.tldr-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tldr-tags span{border:1px solid currentColor;padding:4px 7px;font:9px var(--mono);opacity:.9}
+.tldr-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid rgba(244,244,240,.2)}
+body.paper-mode .tldr-actions{border-top-color:rgba(5,5,5,.2)}
+.cmd-tabs{display:flex;border-bottom:1px solid rgba(244,244,240,.18);background:rgba(255,255,255,.03)}
+body.paper-mode .cmd-tabs{border-bottom-color:rgba(5,5,5,.16);background:rgba(5,5,5,.03)}
+.cmd-tab{flex:1;padding:10px 12px;border:0;background:transparent;font:9px var(--mono);letter-spacing:.1em;cursor:pointer;opacity:.6;transition:opacity .15s,background .15s,color .15s}
+.cmd-tab.active{opacity:1;background:#f4f4f0;color:#050505}
+body.paper-mode .cmd-tab.active{background:#050505;color:#f4f4f0}
+.term-panel{display:none;flex-direction:column;height:360px}
+.term-panel.active{display:flex}
+.cmd-nav-panel{display:block}
+.cmd-nav-panel.hidden{display:none}
+.term-out{flex:1;overflow-y:auto;padding:14px 16px;font:12px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word}
+.term-line{margin-bottom:8px}
+.term-line.is-cmd{opacity:.65}
+.term-line.is-accent{color:#22c55e}
+.term-input-row{display:flex;align-items:center;gap:8px;padding:11px 16px;border-top:1px solid rgba(244,244,240,.18)}
+body.paper-mode .term-input-row{border-top-color:rgba(5,5,5,.16)}
+.term-input-row span{font:11px var(--mono);color:#22c55e;white-space:nowrap}
+.term-input-row input{flex:1;background:transparent;border:0;color:inherit;font:12px var(--mono);outline:none}
+.oneko-cat{position:fixed;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;z-index:99990;pointer-events:auto;cursor:pointer;mix-blend-mode:difference;color:#ffffff;opacity:0;transition:opacity .35s ease;will-change:transform;user-select:none}
+.oneko-cat.is-active{opacity:1}
+.oneko-cat svg{width:32px;height:32px;display:block;shape-rendering:crispEdges}
+.oneko-zzz{position:absolute;top:-12px;right:-6px;font:700 8px var(--mono);letter-spacing:.04em;opacity:0;transition:opacity .25s ease;pointer-events:none}
+.oneko-cat.is-sleeping .oneko-zzz{opacity:1;animation:neko-zzz 1.8s ease-in-out infinite}
+@keyframes neko-zzz{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+@media(max-width:760px){.tldr-trigger{font-size:8px;padding:7px}.tldr-grid{grid-template-columns:1fr}.tldr-card{padding:20px}}
 </style>
 </head>
 <body data-surface="dark">
   <div class="cursor-circle" id="cursorCircle" aria-hidden="true"></div>
+  <div class="oneko-cat" id="onekoCat" title="Click me! (Toggle in ⌘K or type cat in terminal)" aria-hidden="true"><span class="oneko-zzz">zZz</span><svg id="onekoSvg" viewBox="0 0 16 16" aria-hidden="true"></svg></div>
   <div class="falling-dot" id="fallingDot" aria-hidden="true"></div>
-  <header class="top-chrome"><a class="corner-brand" href="#home" data-route aria-label="Saamarth portfolio home">SAAMARTH // 2026</a><div class="chrome-actions"><button id="cmdTrigger" class="cmd-trigger" aria-label="Open command palette">[⌘K]</button><button id="themeToggle" class="theme-toggle" aria-label="Toggle ink and paper theme">[PAPER]</button></div></header>
+  <header class="top-chrome"><a class="corner-brand" href="#home" data-route aria-label="Saamarth portfolio home">SAAMARTH // 2026</a><div class="chrome-actions"><button id="tldrTrigger" class="tldr-trigger" aria-label="Open 30-second recruiter summary">[TL;DR]</button><button id="cmdTrigger" class="cmd-trigger" aria-label="Open command palette and terminal">[⌘K]</button><button id="themeToggle" class="theme-toggle" aria-label="Toggle ink and paper theme">[PAPER]</button></div></header>
   <nav class="site-nav" aria-label="Portfolio pages"><div class="nav-links" id="navLinks"><span class="dock-active" id="dockActive" aria-hidden="true"></span><a href="#home" data-route data-scramble data-page="home">Home</a><a href="#about" data-route data-page="about">About</a><a href="#journey" data-route data-page="journey">Journey</a><a href="#skills" data-route data-page="skills">Branches</a><a href="#patents" data-route data-page="patents">Patents</a><a href="#leadership" data-route data-page="leadership">Leadership</a><a href="#education" data-route data-page="education">Education</a><a href="#beyond" data-route data-page="beyond">Beyond</a><a href="#contact" data-route data-page="contact">Contact</a></div><button id="navToggle" hidden aria-expanded="false">[MENU]</button></nav>
   <main id="top">
     <!-- 01: HOME (DARK) -->
@@ -819,11 +872,67 @@ body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3
   </footer>
 
   <a href="#home" data-route class="progress-dial" id="progressDial" aria-label="Scroll progress"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="28" fill="none" stroke="currentColor" stroke-opacity=".2"/><circle id="progressCircle" cx="31" cy="31" r="28" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="176" stroke-dashoffset="176"/></svg><span id="chapter">01/09</span></a>
-  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Command palette and mini-terminal">
     <div class="cmd-box">
-      <div class="cmd-head"><span>&gt;_</span><input id="cmdInput" type="text" autocomplete="off" placeholder="Jump to section or run a command..." aria-label="Search commands"><span>ESC</span></div>
-      <div class="cmd-list" id="cmdList" role="listbox"></div>
-      <div class="cmd-foot"><span>↑↓ NAVIGATE · ↵ RUN</span><span>SAAMARTH // CMD</span></div>
+      <div class="cmd-tabs" role="tablist">
+        <button type="button" class="cmd-tab active" id="tabNav" role="tab" aria-selected="true">[ NAVIGATE ]</button>
+        <button type="button" class="cmd-tab" id="tabTerm" role="tab" aria-selected="false">[ &gt;_ TERMINAL ]</button>
+      </div>
+      <div class="cmd-nav-panel" id="cmdNavPanel">
+        <div class="cmd-head"><span>⌘K</span><input id="cmdInput" type="text" autocomplete="off" placeholder="Jump to section or run a command..." aria-label="Search commands"><span>ESC</span></div>
+        <div class="cmd-list" id="cmdList" role="listbox"></div>
+        <div class="cmd-foot"><span>↑↓ NAVIGATE · ↵ RUN · ` TERMINAL</span><span>SAAMARTH // CMD</span></div>
+      </div>
+      <div class="term-panel" id="termPanel">
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+        <form class="term-input-row" id="termForm">
+          <span>saamarth@dev:~$</span>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type help, whoami, projects, patents, stack, cat..." aria-label="Terminal command input">
+        </form>
+        <div class="cmd-foot"><span>TYPE HELP · ↑↓ HISTORY · ESC CLOSE</span><span>MONOCHROME SHELL v1.0</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tldr-overlay" id="tldrOverlay" role="dialog" aria-modal="true" aria-label="30-Second Recruiter Summary">
+    <div class="tldr-card">
+      <div class="tldr-top">
+        <div>
+          <span class="eyebrow">[ 30-SECOND RECRUITER BRIEF // TL;DR ]</span>
+          <h3>SAAMARTH PRATAP SINGH</h3>
+          <p class="mono" style="font-size:10px;opacity:.78;margin:6px 0 0">B.E. CSE (2027) · 2X GOOGLE STUDENT AMBASSADOR · OPEN FOR SDE, BACKEND &amp; AI ROLES</p>
+        </div>
+        <button type="button" class="tldr-close" id="tldrClose">[CLOSE ×]</button>
+      </div>
+      <div class="tldr-grid">
+        <div class="tldr-box">
+          <h4>[ TOP 3 PROJECTS ]</h4>
+          <ul>
+            <li><b>PulseVote:</b> Containerized real-time e-voting (Docker, PostgreSQL, Socket.IO, SHA-256 hash chaining).</li>
+            <li><b>IoT Telemetry Pipeline:</b> Multi-service ingestion &amp; live dashboard (Python, FastAPI, Java, PostgreSQL).</li>
+            <li><b>Distributed Booking API:</b> Re-architected SQL schemas with clustered indexing (<b>-35% query latency</b>).</li>
+          </ul>
+        </div>
+        <div class="tldr-box">
+          <h4>[ PATENTS &amp; LEADERSHIP ]</h4>
+          <ul>
+            <li><b>Solo Patent (Feb 2026):</b> AGRIGUARD RFID-Enabled Smart Irrigation (App No. 202611020417).</li>
+            <li><b>Patent Team Lead (Sep 2024):</b> C++ Biometric Age-Restricted Car Ignition System.</li>
+            <li><b>Community Scale:</b> Scaled Google Gemini CU Community to <b>100+ students across 11 clusters</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tldr-box" style="margin-bottom:18px">
+        <h4>[ CORE STACK ]</h4>
+        <div class="tldr-tags">
+          <span>C++</span><span>Java</span><span>Python</span><span>SQL</span><span>Docker</span><span>PostgreSQL</span><span>FastAPI</span><span>REST APIs</span><span>AI / ML</span><span>Arduino / IoT</span>
+        </div>
+      </div>
+      <div class="tldr-actions">
+        <a class="btn primary" href="./Saamarth-Pratap-Singh-Resume.pdf" download>[DOWNLOAD RESUME]</a>
+        <button type="button" class="btn" data-copy="saamarth2409@gmail.com">[COPY EMAIL]</button>
+        <a class="btn" href="https://linkedin.com/in/saamarthpratapsingh" target="_blank" rel="noreferrer">[LINKEDIN ↗]</a>
+        <button type="button" class="btn" id="tldrToContact">[MESSAGE ME →]</button>
+      </div>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite">EMAIL COPIED TO CLIPBOARD</div>
@@ -1755,9 +1864,76 @@ body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3
 
 
 
-    /* Keyboard Command Palette (Ctrl+K / Cmd+K) */
+    /* TL;DR Recruiter Modal */
+    const tldrOverlay=document.getElementById('tldrOverlay'),tldrTrigger=document.getElementById('tldrTrigger'),tldrClose=document.getElementById('tldrClose'),tldrToContact=document.getElementById('tldrToContact');
+    function openTldr(){closeCmd();tldrOverlay?.classList.add('open');}
+    function closeTldr(){tldrOverlay?.classList.remove('open');}
+    tldrTrigger?.addEventListener('click',openTldr);
+    tldrClose?.addEventListener('click',closeTldr);
+    tldrOverlay?.addEventListener('click',e=>{if(e.target===tldrOverlay)closeTldr();});
+    tldrToContact?.addEventListener('click',()=>{closeTldr();routeTo('contact',true);});
+
+    /* Oneko-Style Monochrome Pixel Cat (Zero-dependency SVG sprite, mix-blend-mode:difference) */
+    const nekoEl=document.getElementById('onekoCat'),nekoSvg=document.getElementById('onekoSvg');
+    const NEKO_FRAMES={
+      sit:'<path fill="currentColor" d="M3 2h2v2H3zM11 2h2v2h-2zM3 4h10v6H3zM5 6h1v1H5zM10 6h1v1h-1zM7 8h2v1H7zM4 10h8v4H4zM2 11h2v2H2zM12 12h2v2h-2z"/>',
+      walk1:'<path fill="currentColor" d="M3 2h2v2H3zM11 2h2v2h-2zM3 4h10v5H3zM5 6h1v1H5zM10 6h1v1h-1zM7 7h2v1H7zM3 9h10v3H3zM3 12h2v3H3zM11 12h2v2h-2zM1 8h2v2H1z"/>',
+      walk2:'<path fill="currentColor" d="M3 2h2v2H3zM11 2h2v2h-2zM3 4h10v5H3zM5 6h1v1H5zM10 6h1v1h-1zM7 7h2v1H7zM3 9h10v3H3zM5 12h2v2H5zM9 12h2v3H9zM1 7h2v2H1z"/>',
+      sleep:'<path fill="currentColor" d="M3 7h2v2H3zM10 7h2v2h-2zM2 9h11v4H2zM5 10h2v1H5zM9 10h2v1H9zM1 12h13v2H1z"/>'
+    };
+    let nekoEnabled=matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches&&!reduceMotion;
+    let nekoX=120,nekoY=120,nekoMx=120,nekoMy=120,nekoRaf=0,nekoFrame=0,nekoLastStep=0,nekoIdleMs=0,nekoLastT=0,nekoFlip=1;
+    function setNekoSprite(key){if(nekoSvg&&nekoSvg.dataset.f!==key){nekoSvg.dataset.f=key;nekoSvg.innerHTML=NEKO_FRAMES[key];}}
+    function tickNeko(now){
+      if(!nekoEnabled||!nekoEl){nekoRaf=0;return;}
+      const dt=nekoLastT?Math.min(50,now-nekoLastT):16.67;
+      nekoLastT=now;
+      const dx=nekoMx-nekoX,dy=nekoMy-nekoY,dist=Math.hypot(dx,dy);
+      if(dist>28){
+        nekoIdleMs=0;
+        nekoEl.classList.remove('is-sleeping');
+        const speed=Math.min(dist*0.09,4.2)*(dt/16.67);
+        nekoX+=(dx/dist)*speed;
+        nekoY+=(dy/dist)*speed;
+        if(Math.abs(dx)>2)nekoFlip=dx<0?-1:1;
+        if(now-nekoLastStep>170){nekoFrame=nekoFrame?0:1;nekoLastStep=now;}
+        setNekoSprite(nekoFrame?'walk1':'walk2');
+      }else{
+        nekoIdleMs+=dt;
+        if(nekoIdleMs>2600){nekoEl.classList.add('is-sleeping');setNekoSprite('sleep');}
+        else{nekoEl.classList.remove('is-sleeping');setNekoSprite('sit');}
+      }
+      nekoEl.style.transform=`translate3d(${nekoX.toFixed(1)}px,${nekoY.toFixed(1)}px,0) scaleX(${nekoFlip})`;
+      nekoRaf=requestAnimationFrame(tickNeko);
+    }
+    function toggleNeko(force){
+      nekoEnabled=typeof force==='boolean'?force:!nekoEnabled;
+      if(nekoEl)nekoEl.classList.toggle('is-active',nekoEnabled);
+      if(nekoEnabled){setNekoSprite('sit');nekoLastT=0;if(!nekoRaf)nekoRaf=requestAnimationFrame(tickNeko);}
+      else if(nekoRaf){cancelAnimationFrame(nekoRaf);nekoRaf=0;}
+      return nekoEnabled;
+    }
+    if(nekoEl){
+      addEventListener('pointermove',e=>{nekoMx=e.clientX;nekoMy=e.clientY;},{passive:true});
+      nekoEl.addEventListener('click',()=>{
+        nekoIdleMs=0;nekoEl.classList.remove('is-sleeping');setNekoSprite('sit');
+        toast.textContent='MEOW // TYPE "CAT" IN TERMINAL TO TOGGLE';
+        toast.classList.add('show');clearTimeout(toastTimer);
+        toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+      });
+      if(nekoEnabled)toggleNeko(true);
+    }
+
+    /* Keyboard Command Palette (Ctrl+K / Cmd+K) + Integrated Mini-Terminal (`) */
     const cmdOverlay=document.getElementById('cmdOverlay'),cmdInput=document.getElementById('cmdInput'),cmdList=document.getElementById('cmdList'),cmdTrigger=document.getElementById('cmdTrigger');
+    const tabNav=document.getElementById('tabNav'),tabTerm=document.getElementById('tabTerm'),cmdNavPanel=document.getElementById('cmdNavPanel'),termPanel=document.getElementById('termPanel');
+    const termOut=document.getElementById('termOut'),termForm=document.getElementById('termForm'),termInput=document.getElementById('termInput');
+    let cmdMode='nav',termHistory=[],termHistIdx=-1,termBooted=false;
+
     const cmdItems=[
+      {label:'Open 30-Second Recruiter Brief (TL;DR)',meta:'QUICK VIEW',run:()=>openTldr()},
+      {label:'Open Interactive Mini-Terminal',meta:'SHELL >_',run:()=>openCmd('term')},
+      {label:'Toggle Monochrome Pixel Cat',meta:'EASTER EGG',run:()=>{const on=toggleNeko();toast.textContent=on?'PIXEL CAT SUMMONED':'PIXEL CAT DISMISSED';toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2000);}},
       {label:'Home',meta:'SECTION 01',run:()=>routeTo('home',true)},
       {label:'About',meta:'SECTION 02',run:()=>routeTo('about',true)},
       {label:'Journey — Projects Timeline',meta:'SECTION 03',run:()=>routeTo('journey',true)},
@@ -1776,13 +1952,43 @@ body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3
     function renderCmd(){
       cmdList.innerHTML=cmdFiltered.length?cmdFiltered.map((it,i)=>`<button type="button" class="cmd-item${i===cmdSel?' selected':''}" data-ci="${i}" role="option"><span>${it.label}</span><span class="cmd-meta">${it.meta}</span></button>`).join(''):'<div style="padding:18px;font:11px var(--mono);opacity:.6;text-align:center">NO MATCHING COMMANDS</div>';
     }
-    function openCmd(){
+    function printTerm(text,cls=''){
+      const div=document.createElement('div');
+      div.className='term-line'+(cls?' '+cls:'');
+      div.textContent=text;
+      termOut.appendChild(div);
+      termOut.scrollTop=termOut.scrollHeight;
+    }
+    function switchCmdMode(mode){
+      cmdMode=mode;
+      const isTerm=mode==='term';
+      tabNav?.classList.toggle('active',!isTerm);
+      tabTerm?.classList.toggle('active',isTerm);
+      tabNav?.setAttribute('aria-selected',String(!isTerm));
+      tabTerm?.setAttribute('aria-selected',String(isTerm));
+      cmdNavPanel?.classList.toggle('hidden',isTerm);
+      termPanel?.classList.toggle('active',isTerm);
+      if(isTerm){
+        if(!termBooted){
+          termBooted=true;
+          printTerm('SAAMARTH // MONOCHROME SHELL v1.0','is-accent');
+          printTerm('Type "help" for available commands.');
+        }
+        setTimeout(()=>termInput?.focus(),30);
+      }else{
+        setTimeout(()=>cmdInput?.focus(),30);
+      }
+    }
+    function openCmd(mode='nav'){
+      closeTldr();
       cmdFiltered=[...cmdItems];cmdSel=0;cmdInput.value='';renderCmd();
       cmdOverlay.classList.add('open');
-      setTimeout(()=>cmdInput.focus(),30);
+      switchCmdMode(mode);
     }
     function closeCmd(){cmdOverlay.classList.remove('open');}
-    cmdTrigger?.addEventListener('click',openCmd);
+    tabNav?.addEventListener('click',()=>switchCmdMode('nav'));
+    tabTerm?.addEventListener('click',()=>switchCmdMode('term'));
+    cmdTrigger?.addEventListener('click',()=>openCmd('nav'));
     cmdOverlay?.addEventListener('click',e=>{
       if(e.target===cmdOverlay){closeCmd();return}
       const btn=e.target.closest('.cmd-item');
@@ -1793,11 +1999,75 @@ body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3
       cmdFiltered=cmdItems.filter(it=>it.label.toLowerCase().includes(q)||it.meta.toLowerCase().includes(q));
       cmdSel=0;renderCmd();
     });
+    termForm?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(termInput.value||'').trim();
+      if(!raw)return;
+      termHistory.unshift(raw);termHistIdx=-1;
+      printTerm('saamarth@dev:~$ '+raw,'is-cmd');
+      termInput.value='';
+      const cmd=raw.toLowerCase();
+      if(cmd==='help'){
+        printTerm('Available commands:
+  whoami    — quick intro & roles
+  projects  — highlight builds
+  patents   — filed IP
+  stack     — core technical arsenal
+  hire      — contact & resume links
+  tldr      — open 30-sec recruiter brief
+  cat       — toggle monochrome pixel cat
+  theme     — toggle ink / paper mode
+  clear     — clear terminal
+  exit      — close shell');
+      }else if(cmd==='whoami'){
+        printTerm('Saamarth Pratap Singh — CS Undergrad (Chandigarh Univ, 2027), 2X Google Student Ambassador, Backend / AI / IoT Builder & Patent Holder.');
+      }else if(cmd==='projects'){
+        printTerm('01. PulseVote — Docker, PostgreSQL, Socket.IO, SHA-256 e-voting
+02. Secure IoT Telemetry — Python, FastAPI, Java, PostgreSQL
+03. Distributed Booking API — SQL clustered indexing (-35% latency)
+04. Li-Fi Prototype — Dual Arduino Uno optical wireless link');
+      }else if(cmd==='patents'){
+        printTerm('1) AGRIGUARD (Solo, Feb 2026) — RFID Smart Irrigation (App No. 202611020417)
+2) Age-Restricted Car Driving System (Team Lead, Sep 2024) — C++ Biometric Ignition');
+      }else if(cmd==='stack'){
+        printTerm('Languages: C++, Java, Python, C (Embedded), SQL, JS
+Backend/DevOps: Docker, PostgreSQL, Oracle SQL, FastAPI, REST
+AI & IoT: AI/ML, LLM Workflows, Arduino, nRF52, RFID');
+      }else if(cmd==='hire'){
+        printTerm('Status: OPEN FOR SDE, BACKEND & AI ROLES
+Email: saamarth2409@gmail.com (copied!)
+LinkedIn: linkedin.com/in/saamarthpratapsingh','is-accent');
+        try{navigator.clipboard.writeText('saamarth2409@gmail.com');}catch{}
+      }else if(cmd==='cat'){
+        const on=toggleNeko();
+        printTerm(on?'Pixel cat summoned. Move your mouse!':'Pixel cat dismissed.','is-accent');
+      }else if(cmd==='tldr'){
+        openTldr();
+      }else if(cmd==='theme'){
+        document.getElementById('themeToggle')?.click();
+        printTerm('Theme toggled.');
+      }else if(cmd==='clear'){
+        termOut.innerHTML='';
+      }else if(cmd==='exit'||cmd==='quit'){
+        closeCmd();
+      }else{
+        printTerm(`Command not found: ${raw}. Type "help" to see commands.`);
+      }
+    });
+    termInput?.addEventListener('keydown',e=>{
+      if(e.key==='ArrowUp'){e.preventDefault();if(termHistory.length&&termHistIdx<termHistory.length-1){termHistIdx++;termInput.value=termHistory[termHistIdx];}}
+      else if(e.key==='ArrowDown'){e.preventDefault();if(termHistIdx>0){termHistIdx--;termInput.value=termHistory[termHistIdx];}else{termHistIdx=-1;termInput.value='';}}
+    });
     document.addEventListener('keydown',e=>{
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(cmdOverlay.classList.contains('open'))closeCmd();else openCmd();return}
-      if(!cmdOverlay.classList.contains('open'))return;
-      if(e.key==='Escape'){e.preventDefault();closeCmd();}
-      else if(e.key==='ArrowDown'){e.preventDefault();if(cmdFiltered.length){cmdSel=(cmdSel+1)%cmdFiltered.length;renderCmd();cmdList.querySelector('.selected')?.scrollIntoView({block:'nearest'});}}
+      const inField=e.target instanceof Element&&e.target.closest('input,textarea');
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(cmdOverlay.classList.contains('open'))closeCmd();else openCmd('nav');return}
+      if(e.key==='`'&&!inField&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(cmdOverlay.classList.contains('open')&&cmdMode==='term')closeCmd();else openCmd('term');return}
+      if(e.key==='Escape'){
+        if(tldrOverlay?.classList.contains('open')){e.preventDefault();closeTldr();return}
+        if(cmdOverlay.classList.contains('open')){e.preventDefault();closeCmd();return}
+      }
+      if(!cmdOverlay.classList.contains('open')||cmdMode!=='nav')return;
+      if(e.key==='ArrowDown'){e.preventDefault();if(cmdFiltered.length){cmdSel=(cmdSel+1)%cmdFiltered.length;renderCmd();cmdList.querySelector('.selected')?.scrollIntoView({block:'nearest'});}}
       else if(e.key==='ArrowUp'){e.preventDefault();if(cmdFiltered.length){cmdSel=(cmdSel-1+cmdFiltered.length)%cmdFiltered.length;renderCmd();cmdList.querySelector('.selected')?.scrollIntoView({block:'nearest'});}}
       else if(e.key==='Enter'){e.preventDefault();const it=cmdFiltered[cmdSel];closeCmd();it?.run();}
     });
