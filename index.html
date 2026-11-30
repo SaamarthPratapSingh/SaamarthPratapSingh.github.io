@@ -508,20 +508,26 @@ body.paper-mode .cmd-tab.active{background:#050505;color:#f4f4f0}
 body.paper-mode .term-input-row{border-top-color:rgba(5,5,5,.16)}
 .term-input-row span{font:11px var(--mono);color:#22c55e;white-space:nowrap}
 .term-input-row input{flex:1;background:transparent;border:0;color:inherit;font:12px var(--mono);outline:none}
-.oneko-cat{position:fixed;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;z-index:99990;pointer-events:auto;cursor:pointer;mix-blend-mode:difference;color:#ffffff;opacity:0;transition:opacity .35s ease;will-change:transform;user-select:none}
+.cat-trigger{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;font:10px var(--mono);letter-spacing:.1em;border:1.5px solid currentColor;padding:8px 11px;backdrop-filter:blur(12px);cursor:pointer;transition:background-color .35s,color .35s,border-color .35s}
+.cat-trigger i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;transition:background-color .25s,opacity .25s}
+.cat-trigger.is-on i{background:#22c55e;opacity:1}
+body[data-surface="dark"] .cat-trigger{background:rgba(5,5,5,.78);color:#f4f4f0;border-color:rgba(244,244,240,.5)}
+body[data-surface="light"] .cat-trigger{background:rgba(244,244,240,.88);color:#050505;border-color:#050505}
+body.paper-mode .cat-trigger{background:rgba(244,244,240,.92);color:#050505;border-color:#050505}
+.oneko-cat{position:fixed;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;z-index:99990;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .3s ease;will-change:transform;user-select:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.38))}
 .oneko-cat.is-active{opacity:1}
-.oneko-cat svg{width:32px;height:32px;display:block;shape-rendering:crispEdges}
-.oneko-zzz{position:absolute;top:-12px;right:-6px;font:700 8px var(--mono);letter-spacing:.04em;opacity:0;transition:opacity .25s ease;pointer-events:none}
+.oneko-cat svg{width:52px;height:52px;display:block;overflow:visible}
+.oneko-zzz{position:absolute;top:-8px;right:-4px;font:700 9px var(--mono);letter-spacing:.04em;color:#f4f4f0;text-shadow:0 1px 3px #050505,0 0 2px #050505;opacity:0;transition:opacity .25s ease;pointer-events:none}
 .oneko-cat.is-sleeping .oneko-zzz{opacity:1;animation:neko-zzz 1.8s ease-in-out infinite}
-@keyframes neko-zzz{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
-@media(max-width:760px){.tldr-trigger{font-size:8px;padding:7px}.tldr-grid{grid-template-columns:1fr}.tldr-card{padding:20px}}
+@keyframes neko-zzz{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+@media(max-width:760px){.tldr-trigger,.cat-trigger{font-size:8px;padding:7px}.chrome-actions{gap:5px}.tldr-grid{grid-template-columns:1fr}.tldr-card{padding:20px}}
 </style>
 </head>
 <body data-surface="dark">
   <div class="cursor-circle" id="cursorCircle" aria-hidden="true"></div>
-  <div class="oneko-cat" id="onekoCat" title="Click me! (Toggle in ⌘K or type cat in terminal)" aria-hidden="true"><span class="oneko-zzz">zZz</span><svg id="onekoSvg" viewBox="0 0 16 16" aria-hidden="true"></svg></div>
+  <div class="oneko-cat" id="onekoCat" title="Click me! (Toggle with [CAT] button)" aria-hidden="true"><span class="oneko-zzz">zZz</span><svg id="onekoSvg" viewBox="0 0 64 64" aria-hidden="true"></svg></div>
   <div class="falling-dot" id="fallingDot" aria-hidden="true"></div>
-  <header class="top-chrome"><a class="corner-brand" href="#home" data-route aria-label="Saamarth portfolio home">SAAMARTH // 2026</a><div class="chrome-actions"><button id="tldrTrigger" class="tldr-trigger" aria-label="Open 30-second recruiter summary">[TL;DR]</button><button id="cmdTrigger" class="cmd-trigger" aria-label="Open command palette and terminal">[⌘K]</button><button id="themeToggle" class="theme-toggle" aria-label="Toggle ink and paper theme">[PAPER]</button></div></header>
+  <header class="top-chrome"><a class="corner-brand" href="#home" data-route aria-label="Saamarth portfolio home">SAAMARTH // 2026</a><div class="chrome-actions"><button id="catTrigger" class="cat-trigger" aria-label="Toggle companion cat" aria-pressed="false"><i></i>[CAT]</button><button id="tldrTrigger" class="tldr-trigger" aria-label="Open 30-second recruiter summary">[TL;DR]</button><button id="cmdTrigger" class="cmd-trigger" aria-label="Open command palette and terminal">[⌘K]</button><button id="themeToggle" class="theme-toggle" aria-label="Toggle ink and paper theme">[PAPER]</button></div></header>
   <nav class="site-nav" aria-label="Portfolio pages"><div class="nav-links" id="navLinks"><span class="dock-active" id="dockActive" aria-hidden="true"></span><a href="#home" data-route data-scramble data-page="home">Home</a><a href="#about" data-route data-page="about">About</a><a href="#journey" data-route data-page="journey">Journey</a><a href="#skills" data-route data-page="skills">Branches</a><a href="#patents" data-route data-page="patents">Patents</a><a href="#leadership" data-route data-page="leadership">Leadership</a><a href="#education" data-route data-page="education">Education</a><a href="#beyond" data-route data-page="beyond">Beyond</a><a href="#contact" data-route data-page="contact">Contact</a></div><button id="navToggle" hidden aria-expanded="false">[MENU]</button></nav>
   <main id="top">
     <!-- 01: HOME (DARK) -->
@@ -1873,35 +1879,47 @@ body.paper-mode .term-input-row{border-top-color:rgba(5,5,5,.16)}
     tldrOverlay?.addEventListener('click',e=>{if(e.target===tldrOverlay)closeTldr();});
     tldrToContact?.addEventListener('click',()=>{closeTldr();routeTo('contact',true);});
 
-    /* Oneko-Style Monochrome Pixel Cat (Zero-dependency SVG sprite, mix-blend-mode:difference) */
-    const nekoEl=document.getElementById('onekoCat'),nekoSvg=document.getElementById('onekoSvg');
+    /* Illustrated Monochrome Tuxedo Cat Companion (Dedicated [CAT] button + realistic animated SVG frames) */
+    const nekoEl=document.getElementById('onekoCat'),nekoSvg=document.getElementById('onekoSvg'),catTrigger=document.getElementById('catTrigger');
+    const CAT_HEAD_OPEN='<path d="M34 15 L37 6 L43 13 C46 12 49 12 52 13 L57 6 L59 16 C61 19 61 24 58 28 C55 31 50 32 46 32 C41 32 36 30 34 26 C32 23 32 18 34 15 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8" stroke-linejoin="round"/><path d="M37 13 L38.5 9 L41.5 13 Z M54 13 L56.5 9 L57.5 13.5 Z" fill="#6b6b6b"/><ellipse cx="46.5" cy="27.5" rx="6.5" ry="4" fill="#f4f4f0"/><ellipse cx="42" cy="21" rx="2.7" ry="3.1" fill="#f4f4f0"/><ellipse cx="52" cy="21" rx="2.7" ry="3.1" fill="#f4f4f0"/><ellipse cx="42.4" cy="21.2" rx="1.2" ry="2.2" fill="#050505"/><ellipse cx="52.4" cy="21.2" rx="1.2" ry="2.2" fill="#050505"/><circle cx="41.6" cy="20" r="0.7" fill="#ffffff"/><circle cx="51.6" cy="20" r="0.7" fill="#ffffff"/><path d="M45 25.5 L48.2 25.5 L46.6 27.2 Z" fill="#121212"/><path d="M46.6 27.2 Q45 29 43.8 28.4 M46.6 27.2 Q48.2 29 49.4 28.4" fill="none" stroke="#121212" stroke-width="1.1" stroke-linecap="round"/><path d="M36 25.5 L28 24.5 M36 27.5 L28.5 28.5 M56.5 25.5 L63 24.5 M56.5 27.5 L62.5 28.5" stroke="#f4f4f0" stroke-width="1" stroke-linecap="round" opacity=".9"/>';
+    const CAT_HEAD_BLINK='<path d="M34 15 L37 6 L43 13 C46 12 49 12 52 13 L57 6 L59 16 C61 19 61 24 58 28 C55 31 50 32 46 32 C41 32 36 30 34 26 C32 23 32 18 34 15 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8" stroke-linejoin="round"/><path d="M37 13 L38.5 9 L41.5 13 Z M54 13 L56.5 9 L57.5 13.5 Z" fill="#6b6b6b"/><ellipse cx="46.5" cy="27.5" rx="6.5" ry="4" fill="#f4f4f0"/><path d="M39.5 21.5 Q42 23.2 44.5 21.5 M49.5 21.5 Q52 23.2 54.5 21.5" fill="none" stroke="#f4f4f0" stroke-width="1.6" stroke-linecap="round"/><path d="M45 25.5 L48.2 25.5 L46.6 27.2 Z" fill="#121212"/><path d="M46.6 27.2 Q45 29 43.8 28.4 M46.6 27.2 Q48.2 29 49.4 28.4" fill="none" stroke="#121212" stroke-width="1.1" stroke-linecap="round"/><path d="M36 25.5 L28 24.5 M36 27.5 L28.5 28.5 M56.5 25.5 L63 24.5 M56.5 27.5 L62.5 28.5" stroke="#f4f4f0" stroke-width="1" stroke-linecap="round" opacity=".9"/>';
     const NEKO_FRAMES={
-      sit:'<path fill="currentColor" d="M3 2h2v2H3zM11 2h2v2h-2zM3 4h10v6H3zM5 6h1v1H5zM10 6h1v1h-1zM7 8h2v1H7zM4 10h8v4H4zM2 11h2v2H2zM12 12h2v2h-2z"/>',
-      walk1:'<path fill="currentColor" d="M3 2h2v2H3zM11 2h2v2h-2zM3 4h10v5H3zM5 6h1v1H5zM10 6h1v1h-1zM7 7h2v1H7zM3 9h10v3H3zM3 12h2v3H3zM11 12h2v2h-2zM1 8h2v2H1z"/>',
-      walk2:'<path fill="currentColor" d="M3 2h2v2H3zM11 2h2v2h-2zM3 4h10v5H3zM5 6h1v1H5zM10 6h1v1h-1zM7 7h2v1H7zM3 9h10v3H3zM5 12h2v2H5zM9 12h2v3H9zM1 7h2v2H1z"/>',
-      sleep:'<path fill="currentColor" d="M3 7h2v2H3zM10 7h2v2h-2zM2 9h11v4H2zM5 10h2v1H5zM9 10h2v1H9zM1 12h13v2H1z"/>'
+      sit:'<path d="M18 47 C9 47 7 35 13 28 C16 25 13 21 10 23" fill="none" stroke="#f4f4f0" stroke-width="6.2" stroke-linecap="round"/><path d="M18 47 C9 47 7 35 13 28 C16 25 13 21 10 23" fill="none" stroke="#121212" stroke-width="3.6" stroke-linecap="round"/><path d="M19 48 C18 37 24 27 36 27 C46 27 50 36 49 48 C49 52 46 54 42 54 L24 54 C20 54 19 51 19 48 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8"/><path d="M39 33 C43 35 45 41 44 48 L36 48 C35 42 36 36 39 33 Z" fill="#f4f4f0"/><ellipse cx="36" cy="53.5" rx="4.2" ry="2.6" fill="#f4f4f0" stroke="#121212" stroke-width="1.1"/><ellipse cx="45" cy="53.5" rx="4.2" ry="2.6" fill="#f4f4f0" stroke="#121212" stroke-width="1.1"/>'+CAT_HEAD_OPEN,
+      blink:'<path d="M18 47 C9 47 7 35 13 28 C16 25 13 21 10 23" fill="none" stroke="#f4f4f0" stroke-width="6.2" stroke-linecap="round"/><path d="M18 47 C9 47 7 35 13 28 C16 25 13 21 10 23" fill="none" stroke="#121212" stroke-width="3.6" stroke-linecap="round"/><path d="M19 48 C18 37 24 27 36 27 C46 27 50 36 49 48 C49 52 46 54 42 54 L24 54 C20 54 19 51 19 48 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8"/><path d="M39 33 C43 35 45 41 44 48 L36 48 C35 42 36 36 39 33 Z" fill="#f4f4f0"/><ellipse cx="36" cy="53.5" rx="4.2" ry="2.6" fill="#f4f4f0" stroke="#121212" stroke-width="1.1"/><ellipse cx="45" cy="53.5" rx="4.2" ry="2.6" fill="#f4f4f0" stroke="#121212" stroke-width="1.1"/>'+CAT_HEAD_BLINK,
+      walk1:'<path d="M15 35 C7 31 6 21 13 17" fill="none" stroke="#f4f4f0" stroke-width="6" stroke-linecap="round"/><path d="M15 35 C7 31 6 21 13 17" fill="none" stroke="#121212" stroke-width="3.4" stroke-linecap="round"/><path d="M19 43 L13 54 M25 43 L28 53 M39 42 L35 53 M44 41 L51 53" stroke="#f4f4f0" stroke-width="6.2" stroke-linecap="round"/><path d="M19 43 L13 54 M25 43 L28 53 M39 42 L35 53 M44 41 L51 53" stroke="#121212" stroke-width="3.6" stroke-linecap="round"/><circle cx="13" cy="54" r="2.2" fill="#f4f4f0"/><circle cx="51" cy="53" r="2.2" fill="#f4f4f0"/><path d="M14 36 C15 28 24 27 36 27 C45 27 49 32 48 39 C47 44 39 45 28 45 C19 45 13 42 14 36 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8"/><path d="M39 31 C44 33 46 37 44 41 L37 41 C37 37 37 33 39 31 Z" fill="#f4f4f0"/>'+CAT_HEAD_OPEN,
+      walk2:'<path d="M15 36 C6 36 5 26 11 21" fill="none" stroke="#f4f4f0" stroke-width="6" stroke-linecap="round"/><path d="M15 36 C6 36 5 26 11 21" fill="none" stroke="#121212" stroke-width="3.4" stroke-linecap="round"/><path d="M19 43 L23 54 M25 43 L18 53 M39 42 L45 54 M44 41 L38 53" stroke="#f4f4f0" stroke-width="6.2" stroke-linecap="round"/><path d="M19 43 L23 54 M25 43 L18 53 M39 42 L45 54 M44 41 L38 53" stroke="#121212" stroke-width="3.6" stroke-linecap="round"/><circle cx="23" cy="54" r="2.2" fill="#f4f4f0"/><circle cx="45" cy="54" r="2.2" fill="#f4f4f0"/><path d="M14 36 C15 28 24 27 36 27 C45 27 49 32 48 39 C47 44 39 45 28 45 C19 45 13 42 14 36 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8"/><path d="M39 31 C44 33 46 37 44 41 L37 41 C37 37 37 33 39 31 Z" fill="#f4f4f0"/>'+CAT_HEAD_OPEN,
+      sleep:'<ellipse cx="32" cy="43" rx="22" ry="13" fill="#121212" stroke="#f4f4f0" stroke-width="1.8"/><path d="M12 45 C14 53 26 55 37 53" fill="none" stroke="#f4f4f0" stroke-width="5.6" stroke-linecap="round"/><path d="M12 45 C14 53 26 55 37 53" fill="none" stroke="#121212" stroke-width="3.2" stroke-linecap="round"/><path d="M35 33 L38 25 L43 31 C46 30 49 30 52 31 L56 25 L57 34 C59 38 58 44 54 47 C50 50 43 50 38 47 C34 44 33 38 35 33 Z" fill="#121212" stroke="#f4f4f0" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="46" cy="44" rx="5.5" ry="3.2" fill="#f4f4f0"/><path d="M40 39 Q42.5 41 45 39 M48.5 39 Q51 41 53.5 39" fill="none" stroke="#f4f4f0" stroke-width="1.5" stroke-linecap="round"/><path d="M45 42.5 L47.6 42.5 L46.3 44 Z" fill="#121212"/><ellipse cx="36" cy="50" rx="4.5" ry="2.5" fill="#f4f4f0" stroke="#121212" stroke-width="1"/>'
     };
     let nekoEnabled=matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches&&!reduceMotion;
     let nekoX=120,nekoY=120,nekoMx=120,nekoMy=120,nekoRaf=0,nekoFrame=0,nekoLastStep=0,nekoIdleMs=0,nekoLastT=0,nekoFlip=1;
     function setNekoSprite(key){if(nekoSvg&&nekoSvg.dataset.f!==key){nekoSvg.dataset.f=key;nekoSvg.innerHTML=NEKO_FRAMES[key];}}
+    function syncCatBtn(){
+      if(!catTrigger)return;
+      catTrigger.classList.toggle('is-on',nekoEnabled);
+      catTrigger.setAttribute('aria-pressed',String(nekoEnabled));
+    }
     function tickNeko(now){
       if(!nekoEnabled||!nekoEl){nekoRaf=0;return;}
       const dt=nekoLastT?Math.min(50,now-nekoLastT):16.67;
       nekoLastT=now;
       const dx=nekoMx-nekoX,dy=nekoMy-nekoY,dist=Math.hypot(dx,dy);
-      if(dist>28){
+      if(dist>34){
         nekoIdleMs=0;
         nekoEl.classList.remove('is-sleeping');
         const speed=Math.min(dist*0.09,4.2)*(dt/16.67);
         nekoX+=(dx/dist)*speed;
         nekoY+=(dy/dist)*speed;
         if(Math.abs(dx)>2)nekoFlip=dx<0?-1:1;
-        if(now-nekoLastStep>170){nekoFrame=nekoFrame?0:1;nekoLastStep=now;}
+        if(now-nekoLastStep>165){nekoFrame=nekoFrame?0:1;nekoLastStep=now;}
         setNekoSprite(nekoFrame?'walk1':'walk2');
       }else{
         nekoIdleMs+=dt;
-        if(nekoIdleMs>2600){nekoEl.classList.add('is-sleeping');setNekoSprite('sleep');}
-        else{nekoEl.classList.remove('is-sleeping');setNekoSprite('sit');}
+        if(nekoIdleMs>3200){nekoEl.classList.add('is-sleeping');setNekoSprite('sleep');}
+        else{
+          nekoEl.classList.remove('is-sleeping');
+          const blinkPhase=nekoIdleMs%2400;
+          setNekoSprite(blinkPhase>1800&&blinkPhase<1960?'blink':'sit');
+        }
       }
       nekoEl.style.transform=`translate3d(${nekoX.toFixed(1)}px,${nekoY.toFixed(1)}px,0) scaleX(${nekoFlip})`;
       nekoRaf=requestAnimationFrame(tickNeko);
@@ -1909,18 +1927,27 @@ body.paper-mode .term-input-row{border-top-color:rgba(5,5,5,.16)}
     function toggleNeko(force){
       nekoEnabled=typeof force==='boolean'?force:!nekoEnabled;
       if(nekoEl)nekoEl.classList.toggle('is-active',nekoEnabled);
+      syncCatBtn();
       if(nekoEnabled){setNekoSprite('sit');nekoLastT=0;if(!nekoRaf)nekoRaf=requestAnimationFrame(tickNeko);}
       else if(nekoRaf){cancelAnimationFrame(nekoRaf);nekoRaf=0;}
       return nekoEnabled;
     }
     if(nekoEl){
       addEventListener('pointermove',e=>{nekoMx=e.clientX;nekoMy=e.clientY;},{passive:true});
+      addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&nekoEnabled){nekoMx=e.clientX;nekoMy=e.clientY;}},{passive:true});
       nekoEl.addEventListener('click',()=>{
         nekoIdleMs=0;nekoEl.classList.remove('is-sleeping');setNekoSprite('sit');
-        toast.textContent='MEOW // TYPE "CAT" IN TERMINAL TO TOGGLE';
+        toast.textContent='PURR // CLICK [CAT] IN TOP BAR TO TOGGLE';
         toast.classList.add('show');clearTimeout(toastTimer);
         toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
       });
+      catTrigger?.addEventListener('click',()=>{
+        const on=toggleNeko();
+        toast.textContent=on?'CAT SUMMONED — MOVE POINTER TO PLAY':'CAT DISMISSED';
+        toast.classList.add('show');clearTimeout(toastTimer);
+        toastTimer=setTimeout(()=>toast.classList.remove('show'),2000);
+      });
+      syncCatBtn();
       if(nekoEnabled)toggleNeko(true);
     }
 
