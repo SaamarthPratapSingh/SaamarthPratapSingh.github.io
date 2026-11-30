@@ -1603,36 +1603,54 @@ body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3
       {src:'./images/books/black-beauty.jpg',alt:'Black Beauty — Anna Sewell',title:'Black Beauty — Anna Sewell'}
     ];
 
-    /* Known fallback filenames (in case opened via file:// without manifest.json or local server) */
+    /* Exact fallback filenames (guarantees instant loading even if manifest.json is missing or opened via file://) */
     const knownFolderFiles={
-      captures:Array.from({length:20},(_,i)=>'capture-'+String(i+1).padStart(2,'0')),
-      songs:['billie-jean','naina','smells-like-you','the-less-i-know-the-better','water-glass','earrings','rehbara','how-long','loser','jhoom'],
-      games:['valorant','assassins-creed','mw1','mw2','mw3','watch-dogs','rdr2','tekken-8','csgo'],
-      anime:['naruto','chainsaw-man','jujutsu-kaisen','mashle','demon-slayer','fire-force','berserk','eminence-in-shadow','vinland-saga','one-punch-man','attack-on-titan','frieren','spy-x-family','solo-leveling','kaiju-no-8']
+      captures:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg','9.jpg','10.jpg','11.jpg'],
+      games:['1.png','2.jpg','3.jpg','4.png','5.jpg','6.jpg','7.png','8.jpg','9.jpg','10.jpg','11.jpg','12.jpg','13.jpg'],
+      anime:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg','9.jpg','10.jpg','11.jpg','12.jpg','13.jpg','14.jpg','15.jpg','16.jpg','17.jpg','aot.jpg','berserk.jpg','chain.jpg','demon.jpg','emim.jpg','fire.jpg','frieren.jpg','haikyuu.jpg','jjkl.jpg','kaiju-no-8.jpg','mashle.jpg','naruto.jpg','one-punch-man.jpg','shippuden.jpg','solo.jpg','spy-x-family.jpg','vin.jpg'],
+      songs:['505 by arctic monkeys.jpg','APT. by bruno mars.jpg','IDGAF by dua lipa.jpg','STFU by A.P. dhillon.jpg','TWO by bbno$.jpg','animals by maroon 5.jpg','attention by charlie puth.png','back in black by ACDC.jpg','bairan by banjare.jpg','beggin by maneskin.jpg','billie jeans by michael jackson.jpg','borderline by tame impala.jpg','break my heart again by dua lipa.jpg','currents by tame impala.jpg','dark horse by katy Perry.jpg','deadwood by really slow motion.jpg','dilhara by outstation.jpg','dracula by tame impala.jpg','feel it still by portugal. The Man.jpg','golden hour by JVKE.jpg','harleys in hawai by katy perry.jpg','haule haule by sukhwinder.jpg','havana by camila cabello.jpg','her by JVKE.jpg','hurry up tommorow by the weekend.jpg','jeevan ki dor by aanchal tyagi.jpg','jhoom by ali zafar.jpg','kho sa gya hoon by outstation.jpg','like JENNIE by JENNIE.jpg','love again by dua lipa.jpg','mantra by JENNIE.jpg','marham by aditya rikhari.jpg','naina by aayu.jpg','noormahal by chani nattan.jpg','one more hour by tame impala.jpg','one more night by maroon 5.jpg','rasputin by boney M..jpg','rehbra by abhijeet srivastava.jpg','sajni by arijit singh.jpg','sawaal by abhijeet srivastava.jpg','sawali by saahel.jpg','senorita by shawn mandes.jpg','shehzaadi by sinash.jpg','smells like me by charlie puth.jpg','starboy byt the weekend.jpg','stay by justin bieber.jpg','stitches by shawn mendes.jpg','sucker by jonas brothers.jpg','summer of love by shawn mendes.jpg','sun saawariya by achha insaan.jpg','sunroof by nicky youre.jpg',"that's what i like by bruno mars.jpg","there's nothing holding me back by shawn mendes.jpg",'tu hai ky aby akshat.jpg','voicenotes by charlie puth.jpg']
     };
 
     const IMG_EXT_RE=/\.(?:jpe?g|png|webp|avif|gif)$/i;
-    async function imageCanLoad(src){return new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(true);image.onerror=()=>resolve(false);image.src=src})}
+    function toReelItem(folder,fileName){
+      return {src:folder+'/'+encodeURIComponent(fileName),alt:fileName.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')};
+    }
 
     async function loadFolderImages(folderPath,folderKey){
       const folder=folderPath.replace(/\/$/,'');
       const found=new Map();
 
-      /* Strategy 1: Parse local server HTML directory listing (auto-detects ANY filename in the folder!) */
+      /* Strategy 1: Load manifest.json first (instant on GitHub Pages / Netlify / Vercel — handles BOM & single-item JSON) */
+      try{
+        const response=await fetch(folder+'/manifest.json',{cache:'no-store'});
+        if(response.ok){
+          const raw=(await response.text()).replace(/^\uFEFF/,'').trim();
+          const parsed=JSON.parse(raw);
+          const list=Array.isArray(parsed)?parsed:(typeof parsed==='string'?[parsed]:[]);
+          for(const name of list){
+            if(typeof name==='string'&&IMG_EXT_RE.test(name)){
+              found.set(name.toLowerCase(),toReelItem(folder,name));
+            }
+          }
+        }
+      }catch(e){}
+      if(found.size)return [...found.values()];
+
+      /* Strategy 2: Parse local dev server directory listing (auto-detects newly dropped files locally) */
       if(location.protocol!=='file:'){
         try{
           const dirRes=await fetch(folder+'/',{cache:'no-store'});
           if(dirRes.ok){
             const htmlText=await dirRes.text();
-            const doc=new DOMParser().parseFromString(htmlText,'text/html');
-            const links=[...doc.querySelectorAll('a[href]')];
-            for(const a of links){
-              const rawHref=a.getAttribute('href')||'';
-              const clean=decodeURIComponent(rawHref.split('?')[0].split('#')[0]);
-              const fileName=clean.split('/').filter(Boolean).pop()||'';
-              if(fileName&&IMG_EXT_RE.test(fileName)){
-                const src=folder+'/'+encodeURIComponent(fileName);
-                found.set(fileName.toLowerCase(),{src,alt:fileName.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')});
+            if(!htmlText.includes('github.com')){
+              const doc=new DOMParser().parseFromString(htmlText,'text/html');
+              for(const a of doc.querySelectorAll('a[href]')){
+                const rawHref=a.getAttribute('href')||'';
+                const clean=decodeURIComponent(rawHref.split('?')[0].split('#')[0]);
+                const fileName=clean.split('/').filter(Boolean).pop()||'';
+                if(fileName&&IMG_EXT_RE.test(fileName)){
+                  found.set(fileName.toLowerCase(),toReelItem(folder,fileName));
+                }
               }
             }
           }
@@ -1640,42 +1658,8 @@ body.paper-mode .contact-copy>p,body.paper-mode .dark .timeline-intro{color:#3a3
       }
       if(found.size)return [...found.values()];
 
-      /* Strategy 2: Load manifest.json if present (works on GitHub Pages / Netlify / Vercel & local servers) */
-      try{
-        const response=await fetch(folder+'/manifest.json',{cache:'no-store'});
-        if(response.ok){
-          const manifest=await response.json();
-          if(Array.isArray(manifest)){
-            const names=manifest.filter(name=>typeof name==='string'&&IMG_EXT_RE.test(name));
-            const loaded=await Promise.all(names.map(async name=>{
-              const src=folder+'/'+encodeURIComponent(name);
-              return await imageCanLoad(src)?{src,alt:name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')}:null;
-            }));
-            for(const item of loaded)if(item)found.set(item.src.toLowerCase(),item);
-          }
-        }
-      }catch(e){}
-      if(found.size)return [...found.values()];
-
-      /* Strategy 3: Probe numbered files (1..40, 01..09) + known named files across jpg/jpeg/png/webp */
-      const exts=['jpg','jpeg','png','webp'];
-      const stems=new Set(knownFolderFiles[folderKey]||[]);
-      for(let n=1;n<=40;n++){
-        stems.add(String(n));
-        if(n<10)stems.add(String(n).padStart(2,'0'));
-      }
-      const candidates=[];
-      for(const stem of stems)for(const ext of exts)candidates.push({stem,src:`${folder}/${stem}.${ext}`});
-      for(let start=0;start<candidates.length;start+=24){
-        const batch=candidates.slice(start,start+24);
-        const res=await Promise.all(batch.map(async c=>({...c,ok:await imageCanLoad(c.src)})));
-        for(const item of res){
-          if(item.ok&&!found.has(item.stem)){
-            found.set(item.stem,{src:item.src,alt:item.stem.replace(/[-_]+/g,' ')});
-          }
-        }
-      }
-      return [...found.values()];
+      /* Strategy 3: Instant exact fallback list (works offline & on GitHub Pages even without manifest.json) */
+      return (knownFolderFiles[folderKey]||[]).map(name=>toReelItem(folder,name));
     }
 
     const songLinks={
