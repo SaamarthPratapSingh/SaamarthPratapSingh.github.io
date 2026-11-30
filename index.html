@@ -2008,35 +2008,17 @@ body.paper-mode .term-input-row{border-top-color:rgba(5,5,5,.16)}
       termInput.value='';
       const cmd=raw.toLowerCase();
       if(cmd==='help'){
-        printTerm('Available commands:
-  whoami    — quick intro & roles
-  projects  — highlight builds
-  patents   — filed IP
-  stack     — core technical arsenal
-  hire      — contact & resume links
-  tldr      — open 30-sec recruiter brief
-  cat       — toggle monochrome pixel cat
-  theme     — toggle ink / paper mode
-  clear     — clear terminal
-  exit      — close shell');
+        printTerm('Available commands:\n  whoami    — quick intro & roles\n  projects  — highlight builds\n  patents   — filed IP\n  stack     — core technical arsenal\n  hire      — contact & resume links\n  tldr      — open 30-sec recruiter brief\n  cat       — toggle monochrome pixel cat\n  theme     — toggle ink / paper mode\n  clear     — clear terminal\n  exit      — close shell');
       }else if(cmd==='whoami'){
         printTerm('Saamarth Pratap Singh — CS Undergrad (Chandigarh Univ, 2027), 2X Google Student Ambassador, Backend / AI / IoT Builder & Patent Holder.');
       }else if(cmd==='projects'){
-        printTerm('01. PulseVote — Docker, PostgreSQL, Socket.IO, SHA-256 e-voting
-02. Secure IoT Telemetry — Python, FastAPI, Java, PostgreSQL
-03. Distributed Booking API — SQL clustered indexing (-35% latency)
-04. Li-Fi Prototype — Dual Arduino Uno optical wireless link');
+        printTerm('01. PulseVote — Docker, PostgreSQL, Socket.IO, SHA-256 e-voting\n02. Secure IoT Telemetry — Python, FastAPI, Java, PostgreSQL\n03. Distributed Booking API — SQL clustered indexing (-35% latency)\n04. Li-Fi Prototype — Dual Arduino Uno optical wireless link');
       }else if(cmd==='patents'){
-        printTerm('1) AGRIGUARD (Solo, Feb 2026) — RFID Smart Irrigation (App No. 202611020417)
-2) Age-Restricted Car Driving System (Team Lead, Sep 2024) — C++ Biometric Ignition');
+        printTerm('1) AGRIGUARD (Solo, Feb 2026) — RFID Smart Irrigation (App No. 202611020417)\n2) Age-Restricted Car Driving System (Team Lead, Sep 2024) — C++ Biometric Ignition');
       }else if(cmd==='stack'){
-        printTerm('Languages: C++, Java, Python, C (Embedded), SQL, JS
-Backend/DevOps: Docker, PostgreSQL, Oracle SQL, FastAPI, REST
-AI & IoT: AI/ML, LLM Workflows, Arduino, nRF52, RFID');
+        printTerm('Languages: C++, Java, Python, C (Embedded), SQL, JS\nBackend/DevOps: Docker, PostgreSQL, Oracle SQL, FastAPI, REST\nAI & IoT: AI/ML, LLM Workflows, Arduino, nRF52, RFID');
       }else if(cmd==='hire'){
-        printTerm('Status: OPEN FOR SDE, BACKEND & AI ROLES
-Email: saamarth2409@gmail.com (copied!)
-LinkedIn: linkedin.com/in/saamarthpratapsingh','is-accent');
+        printTerm('Status: OPEN FOR SDE, BACKEND & AI ROLES\nEmail: saamarth2409@gmail.com (copied!)\nLinkedIn: linkedin.com/in/saamarthpratapsingh','is-accent');
         try{navigator.clipboard.writeText('saamarth2409@gmail.com');}catch{}
       }else if(cmd==='cat'){
         const on=toggleNeko();
