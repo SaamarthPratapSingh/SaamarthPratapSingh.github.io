@@ -114,7 +114,7 @@ background-size:48px 48px,48px 48px,auto;
 @keyframes manifesto-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 .page{display:block;min-height:100svh;padding-top:var(--nav-h);position:relative;z-index:2;contain:layout style}
 .page.centered-hero{display:flex;border-radius:0 0 28px 28px}
-.morph-bridge{position:relative;height:300vh;z-index:1;user-select:none}
+.morph-bridge{position:relative;height:300vh;z-index:1;user-select:none;content-visibility:auto;contain-intrinsic-size:auto 100vh}
 .morph-bridge.morph-hero{height:580vh;margin-top:-28px;padding-top:28px}
 .morph-bridge.morph-scatter{height:210vh}
 .morph-bridge.morph-split{height:220vh}
@@ -543,7 +543,7 @@ body.paper-mode .cat-trigger{background:rgba(244,244,240,.92);color:#050505;bord
       <div class="wrap centered-layout">
         <div class="hero-topline"><span class="status"><i></i> OPEN FOR SDE, BACKEND &amp; AI ROLES · ALWAYS BUILDING</span><span class="eyebrow">CHANDIGARH / MOHALI, INDIA · ORIGINALLY FROM HARIDWAR, UTTARAKHAND</span></div>
         <p class="hero-lede">Good music on, distractions off—turning complex ideas into systems that actually ship.</p>
-        <div class="particle-host manga-halftone" id="particleHost"><canvas id="portraitCanvas" aria-label="Interactive monochrome particle portrait"></canvas><img class="particle-source" src="./images/saamarth-hero.jpg" width="408" height="460" decoding="async" fetchpriority="high" alt="Saamarth Pratap Singh portrait" onload="this.parentElement.querySelector('.placeholder').style.display='none'" onerror="this.style.display='none'"><div class="placeholder"><div class="placeholder-inner"><b>SPS</b>DROP PHOTO<br>./images/saamarth-hero.jpg</div></div></div>
+        <div class="particle-host manga-halftone" id="particleHost"><canvas id="portraitCanvas" aria-label="Interactive monochrome particle portrait"></canvas><img class="particle-source" src="./images/saamarth-hero.jpg" width="408" height="460" decoding="sync" fetchpriority="high" alt="Saamarth Pratap Singh portrait" onload="this.parentElement.querySelector('.placeholder').style.display='none'" onerror="this.style.display='none'"><div class="placeholder"><div class="placeholder-inner"><b>SPS</b>DROP PHOTO<br>./images/saamarth-hero.jpg</div></div></div>
         <h1 data-stretch>SAAMARTH PRATAP SINGH</h1>
         <p class="roles hero-roles">CS Undergrad <b>•</b> 2X Google Student Ambassador <b>•</b> Backend, AI &amp; IoT Builder <b>•</b> Patent Holder</p>
         <div class="btn-row hero-actions"><a class="btn primary" href="#journey" data-scramble data-route>[EXPLORE TIMELINE ↓]</a><a class="btn" href="./Saamarth-Pratap-Singh-Resume.pdf" download data-scramble>[DOWNLOAD RESUME]</a><button class="btn" data-copy="saamarth2409@gmail.com" data-scramble>[COPY EMAIL]</button></div>
@@ -1078,21 +1078,7 @@ body.paper-mode .cat-trigger{background:rgba(244,244,240,.92);color:#050505;bord
     /* Guillaume Zhu 3-Mode Kinetic Scroll Engine (Horizontal Scrub + Scattered Title + Split-Panel Converge) */
     const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function splitToChars(el){
-      const rawText=el.textContent;
-      el.textContent='';
-      const chars=[];
-      let idx=0;
-      for(const ch of rawText){
-        const span=document.createElement('span');
-        span.className=ch===' '?'m-char m-space':'m-char';
-        span.textContent=ch===' '?' ':ch;
-        el.appendChild(span);
-        const seedY=Math.sin(idx*2.37+1.1);
-        const seedR=Math.cos(idx*1.83+0.7);
-        chars.push({el:span,idx,seedY,seedR,offsetLeft:0,width:0});
-        idx++;
-      }
-      return chars;
+      return [];
     }
 
     function splitConvergeSentence(el){
@@ -1133,20 +1119,13 @@ body.paper-mode .cat-trigger{background:rgba(244,244,240,.92);color:#050505;bord
     }
 
     function measureMorphs(){
-      /* Phase 1: Batch all DOM style resets first */
       for(const st of morphStates){
         if(!st.wordEl||st.type!=='horizontal')continue;
         st.wordEl.style.transform='translate3d(0,0,0)';
-        for(const c of st.chars)c.el.style.transform='';
       }
-      /* Phase 2: Batch all geometry reads in a single layout pass (only needed for horizontal scrub!) */
       for(const st of morphStates){
         if(!st.wordEl||st.type!=='horizontal')continue;
         st.wordW=st.wordEl.scrollWidth;
-        for(const c of st.chars){
-          c.offsetLeft=c.el.offsetLeft;
-          c.width=c.el.offsetWidth;
-        }
       }
     }
 
@@ -1559,11 +1538,11 @@ body.paper-mode .cat-trigger{background:rgba(244,244,240,.92);color:#050505;bord
       wakeMaster();
     }
     addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(onLayoutChange,60);});
-    if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measureLayout,120);}).observe(document.body);
+    
 
     syncSurface(currentPage);
     document.getElementById('chapter').textContent='01/09';
-    const deferTask=cb=>typeof requestIdleCallback==='function'?requestIdleCallback(cb,{timeout:450}):setTimeout(cb,16);
+    const deferTask=cb=>typeof requestIdleCallback==='function'?requestIdleCallback(cb,{timeout:900}):setTimeout(cb,120);
     deferTask(()=>{
       renderTimeline();
       deferTask(()=>{
